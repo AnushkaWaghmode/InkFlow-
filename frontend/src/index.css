@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   GLOBAL BASE STYLES
+======================================== */
+
+@layer base {
+  :root {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    background: #ffffff;
+    color: #18181b;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background: #000000;
+    color: #fafafa;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  ::selection {
+    background: rgb(24 24 27 / 0.15);
+    color: #18181b;
+  }
+
+  .dark ::selection {
+    background: rgb(255 255 255 / 0.2);
+    color: #ffffff;
+  }
+}
+
+/* ========================================
+   APP ROOT
+======================================== */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ========================================
+   BACKGROUND MESH
+======================================== */
+
+.bg-mesh-light {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  background: #ffffff;
+}
+
+.dark .bg-mesh-light {
+  background: #000000;
+}
+
+/* ========================================
+   GLASS EFFECTS (used by Board)
+======================================== */
+
+.glass-panel {
+  border: 1px solid rgba(228, 228, 231, 0.7);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.04);
+  backdrop-filter: blur(24px);
+}
+
+.dark .glass-panel {
+  border-color: rgba(255, 255, 255, 0.055);
+  background: rgba(17, 17, 19, 0.88);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.3);
+}
+
+.glass-button {
+  border: 1px solid rgba(228, 228, 231, 0.7);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.glass-button:hover {
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.05);
+}
+
+.dark .glass-button {
+  border-color: rgba(255, 255, 255, 0.055);
+  background: rgba(24, 24, 27, 0.55);
+}
+
+.dark .glass-button:hover {
+  background: #18181b;
+}
+
+/* ========================================
+   BOARD LAYOUT (used by Board)
+======================================== */
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - 84px);
+  min-height: 0;
+}
+
+@media (min-width: 640px) {
+  .board-container {
+    height: calc(100vh - 96px);
+  }
+}
+
+.excalidraw .App-toolbar {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+  outline: 2px solid rgba(82, 82, 91, 0.75);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.dark :focus-visible {
+  outline-color: rgba(161, 161, 170, 0.7);
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.3);
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.55);
+  background-clip: content-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  background-clip: content-box;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+  background-clip: content-box;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a1a1aa transparent;
+}
+
+.dark * {
+  scrollbar-color: #52525b transparent;
+}

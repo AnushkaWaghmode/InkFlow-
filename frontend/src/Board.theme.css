@@ -1,0 +1,41 @@
+/* InkFlow board canvas theme overrides.
+   Imported after Board.css so existing layout and responsive rules stay intact. */
+.board-page {
+  --board-canvas-bg: #ffffff;
+  --board-canvas-dot: rgba(23, 23, 26, 0.09);
+  --board-canvas-grid-size: 24px;
+  --board-canvas-dot-radius: 1px;
+  --board-hint-text: #6a6a74;
+  --board-hint-title: #17171a;
+}
+
+.board-page.dark {
+  --board-canvas-bg: #111827;
+  --board-canvas-dot: rgba(226, 232, 240, 0.13);
+  --board-hint-text: #aab4c3;
+  --board-hint-title: #f8fafc;
+}
+
+.board-page .bd-stage {
+  background: var(--board-canvas-bg) !important;
+}
+
+.board-page .drawing-canvas {
+  background: transparent !important;
+}
+
+.board-page .bd-stage.has-grid .drawing-canvas {
+  background-image: radial-gradient(
+    var(--board-canvas-dot) var(--board-canvas-dot-radius),
+    transparent var(--board-canvas-dot-radius)
+  ) !important;
+  background-size: var(--board-canvas-grid-size) var(--board-canvas-grid-size);
+}
+
+.board-page .bd-empty-hint {
+  color: var(--board-hint-text) !important;
+}
+
+.board-page .bd-empty-hint strong {
+  color: var(--board-hint-title) !important;
+}
